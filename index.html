@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sports Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('https://static.vecteezy.com/system/resources/previews/020/919/579/non_2x/sports-background-international-sports-day-illustration-graphic-design-for-the-decoration-of-gift-certificates-banners-and-flyer-free-vector.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      text-shadow: 1px 1px 2px #000;
+    }
+    .container {
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.75);
+      max-width: 800px;
+      margin: 30px auto;
+      border-radius: 10px;
+    }
+    h1 {
+      text-align: center;
+      color: #fdd835;
+    }
+    input[type="text"], button {
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+    }
+    #searchInput {
+      width: calc(100% - 100px);
+    }
+    #searchBtn {
+      background: #4caf50;
+      color: white;
+    }
+    #backBtn {
+      background: #ff5722;
+      color: white;
+      float: right;
+    }
+    .quiz-box {
+      background: #333;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .option-btn {
+      display: block;
+      background: #555;
+      color: white;
+      padding: 10px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: #4caf50; }
+    .option-btn.incorrect { background: #f44336; }
+    #nextBtn {
+      background: #2196f3;
+      padding: 10px 20px;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    iframe, img {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sports Hub</h1>
+    <button id="backBtn" onclick="resetPage()">← Back</button>
+    <input type="text" id="searchInput" placeholder="Enter a sport">
+<button onclick="manualSearch()">Search</button>
+<div id="sportInfo"></div>
+    <div id="youtubeVideo"></div>
+    <div id="quizFact"></div>
+  </div>
+
+  <script>
+    const sportsData = {
+  "Hockey": { 
+    history: "Hockey has ancient roots, with early forms played in Egypt, Greece, and Persia. The modern field hockey we know today was developed in England in the 18th century and formalized in the late 1800s. The International Hockey Federation (FIH) was founded in 1924. Hockey became a men’s Olympic sport in 1908 and women’s in 1980. It is especially popular in countries like India, Pakistan, the Netherlands, Germany, and Australia.", 
+    rules: "Played by two teams of 11 players each, including a goalkeeper.The game is played on a grass or synthetic turf field, using a curved stick and a hard ball.Objective: Score by hitting the ball into the opponent’s goal.Duration: Four quarters of 15 minutes each (total 60 minutes).Only the flat side of the stick can be used to hit the ball.No foot contact or high-sticking allowed.Free hits, penalty corners, and penalty strokes are awarded for fouls.", 
+    injuries: "Ankle sprains and knee injuries from quick turns and stops.Hand and finger injuries due to contact with stick or ball.Facial injuries (cuts, bruises) from high-speed ball or collisions.Back and hamstring strains from running and bending posture.Shoulder injuries from swinging the stick forcefully.", 
+    image: "https://i.pinimg.com/736x/68/dc/62/68dc62f6d7e7c1e981bfe64050da4ed0.jpg",
+    video:""
+     },
+  "Basketball": {
+     history: "Basketball was invented in 1891 by Dr. James Naismith, a Canadian physical education instructor, in Springfield, Massachusetts, USA. He created the game to keep students active indoors during winter. It started with a soccer ball and two peach baskets as goals. The NBA (National Basketball Association) was formed in 1946 and is now the most famous basketball league worldwide. Basketball became an Olympic sport in 1936 (men) and 1976 (women).", 
+     rules: "Teams: 5 players per team on the court.Objective: Score by shooting the ball into the opponent's basket (10 feet high).Scoring:2 points for a regular basket3 points for a shot beyond the three-point line1 point for a free throwGame Duration:Usually 4 quarters of 10 or 12 minutes depending on the league.Dribbling is required to move with the ball.Violations include double dribble, traveling, and shot clock violations.Fouls occur with illegal contact; after a number of fouls, free throws are awarded.", 
+     injuries: "Ankle sprains – very common from landing awkwardly.Knee injuries – including ACL tears from jumping and cutting.Finger injuries – jams or fractures while catching or blocking.Shoulder strains – from shooting or rebounding.Concussions – from contact or falls.", 
+     image: "" ,
+     video:""
+     },
+  "Cricket": { 
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "" ,
+    video:""
+    },
+  "Kabaddi": { 
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "" ,
+    video:""
+    },
+  "Golf": { 
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "https://i.pinimg.com/736x/77/39/5c/77395c7dccb3bd56d3818572c5f49cbe.jpg", 
+    video:""
+    },
+  "Volleyball": { 
+    history: "Volleyball was invented in 1895 by William G. Morgan in Massachusetts, USA. It was originally called Mintonette and designed as a less intense sport than basketball. The name was later changed to Volleyball after a player described the game’s volleying nature. It became an Olympic sport in 1964, and today, it's played both indoor and beach in over 200 countries.",
+    rules: "Teams: 6 players per team on a rectangular court divided by a net.Objective: Score points by sending the ball over the net and grounding it on the opponent’s court.A team is allowed 3 touches before sending the ball back (usually bump, set, spike).A match is played in best of 5 sets. First team to 25 points (with at least a 2-point lead) wins a set.Players rotate positions clockwise after winning a rally on the opponent's serve.No catching, holding, or double touching the ball.", 
+    injuries: "Finger injuries: sprains or dislocations from blocking or setting.Ankle sprains: due to jumping and landing awkwardly.Shoulder strains: from repetitive spiking or serving.Knee injuries: including patellar tendonitis (jumper’s knee).Lower back pain: from repeated bending and movement.", 
+    image: "",
+    video:""
+     },
+  "Football": { 
+    history: "Football originated over 2,000 years ago, with early versions seen in China (Cuju), Greece, and Rome. The modern game was formalized in England in 1863 with the creation of the Football Association. FIFA was founded in 1904, and the first World Cup took place in 1930. Today, it’s the most popular sport globally, played in over 200 countries.", 
+    rules: "Played by 11 players per team over 90 minutes (two halves).The goal is to score by getting the ball into the opponent’s net.Hands not allowed (except the goalkeeper in their area).Includes rules for offside, free kicks, penalties, and cards (yellow/red).The game restarts with kickoffs, throw-ins, goal kicks, or corners.", 
+    injuries: "Ankle sprains, knee injuries (like ACL tears), and hamstring strains are common.Players may also suffer from groin pulls, bruises, and concussions.Prevent injuries with warm-ups, proper technique, and protective gear.", 
+    image: "https://i.pinimg.com/736x/01/68/49/016849cf3c2a2647a26c1d98d6d41a05.jpg", 
+    video:""
+    },
+  "Tennis": { 
+    history: "Tennis evolved from a 12th-century French game called “Jeu de Paume” (game of the palm), where players hit a ball with their hands. Rackets were introduced in the 16th century. Modern tennis was formalized in England in the late 1800s, with the first Wimbledon Championship held in 1877. Today, tennis is a major global sport, with tournaments like the Grand Slams: Wimbledon, US Open, French Open, and Australian Open.",
+     rules: "Played in singles (1 vs 1) or doubles (2 vs 2).The game is played with a racket and tennis ball on a rectangular court divided by a net.Objective: Hit the ball over the net into the opponent’s court in a way they cannot return it.Scoring:Points: 15, 30, 40, Game.A player must win 6 games (with a 2-game lead) to win a set, and 2–3 sets to win a match (depending on the tournament).Serve must land diagonally in the opponent’s service box.Ball can bounce only once per side.", 
+     injuries: "Tennis elbow: inflammation of the elbow tendons from overuse.Shoulder injuries: due to serving and overhead shots.Wrist sprains: from forceful swings.Knee pain: from sudden stops and starts.Ankle sprains: from rapid direction changes.", 
+     image: "" ,
+     video:""
+     },
+  "Gymnastics": { 
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "" ,
+    video:""
+    },
+  "Cycling": { 
+    history: "", 
+    rules: "",
+     injuries: "",
+      image: "https://i.pinimg.com/736x/5f/fa/de/5ffade97386aa337f2daf7a9b3876c71.jpg" ,
+      video:""
+      },
+  "Martialarts": {
+     history: "", 
+     rules: "", 
+     injuries: "", 
+     image: "",
+     video:""
+      },
+  "Archery": {
+     history: "", 
+     rules: "", 
+     injuries: "", 
+     image: "https://i.pinimg.com/736x/b8/dc/e2/b8dce2092dfe896003f28aed7805089d.jpg" ,
+     video:""
+     },
+  "Swimming": { 
+    history: "Swimming is one of the oldest physical activities, with cave paintings from 7,000 years ago showing humans swimming. It became a competitive sport in the early 1800s in Europe. The first modern Olympic swimming events were held in 1896 (men) and 1912 (women). Swimming is now a major Olympic sport with multiple styles and events.", 
+    rules: "Swimming competitions are held in pools (typically 25m or 50m in length) and follow strict technique rules for each stroke.Main Stroke Categories:Freestyle – Usually the front crawl; fastest stroke.Backstroke – Swimmers lie on their back.Breaststroke – Arms and legs move in a circular motion underwater.Butterfly – Both arms move together with a dolphin-like kick.Race Rules:Start: From starting blocks (except backstroke, which starts in the water).Turns: Must follow stroke-specific rules (e.g., two-hand touch in breaststroke).False Start: Immediate disqualification.Relays: Teams of 4 swimmers; precise timing required for take-offs.Races range from 50m sprints to 1500m endurance events, plus medley events combining all strokes.", 
+    injuries: "Though low-impact, swimming still poses some injury risks, especially from overuse.Swimmer’s shoulder – Rotator cuff strain from repetitive strokes.Lower back pain – Especially from butterfly or poor technique.Knee injuries – “Breaststroker’s knee” due to whip-kick motion.Neck strain – From improper breathing form.Ear infections – Caused by water trapped in the ear canal.", 
+    image: "" ,
+    video:""
+    },
+  "Baseball": {
+     history: "", 
+     rules: "", 
+     injuries: "", 
+     image: "https://i.pinimg.com/736x/a1/72/df/a172dfb483ccea61c6534acbcbdda2c5.jpg" ,
+     video:""
+     },
+  "Horseriding": { 
+    history: "",
+     rules: "", 
+     injuries: "", 
+     image: "https://i.pinimg.com/736x/90/8d/87/908d871bd8fede1334c7ed7306c40b3f.jpg", 
+     video:""
+     },
+  "Sailing": { 
+    history: "", 
+     rules: "",
+     injuries: "",
+     image: "https://i.pinimg.com/736x/b5/5a/86/b55a8618bf1343b2205f6a0e28d641d4.jpg",
+     video: ""
+     },
+  "Shooting": { 
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "" ,
+    video:""
+    },
+  "Skiing": { 
+    history: "Skiing is one of the world’s oldest transportation methods, dating back over 5,000 years, with evidence found in Scandinavia and Siberia. It began as a way to move across snow but evolved into a sport in the mid-1800s, particularly in Norway and the Alps. Skiing became part of the Winter Olympic Games in 1924, and now includes both recreational and competitive forms across the globe.", 
+    rules: "Skiing uses long, flat boards (skis) attached to boots, allowing riders to glide over snow.Main Types of Skiing:Alpine (Downhill) SkiingRace downhill on marked slopes.Events: Slalom, Giant Slalom, Super-G, Downhill.Fastest time wins.Cross-Country SkiingSki across flat or hilly terrain using your own motion.Focus on endurance and stamina.Freestyle SkiingPerform tricks, jumps, and aerial maneuvers (moguls, slopestyle, halfpipe).Ski Jumping.Skiers launch off a ramp and are judged on distance and style.Backcountry (Off-piste).Skiing in unmarked, natural terrain — more dangerous, often requires avalanche training.Basic Rules (for alpine & competition):Stay on marked trails.Yield to those ahead or below.Obey all signs and ski patrol.In races, miss a gate and you're disqualified.", 
+    injuries: "Skiing involves high speeds and uneven terrain, leading to frequent injuries.Knee injuries – Especially ACL and MCL tears.Wrist and thumb fractures – From falls and ski pole grip (e.g., “skier’s thumb”).Head injuries – Common in high-speed falls.Shoulder dislocations – From impact or awkward landings.Ankle or shin injuries – From tight boots or bad landings.", 
+    image: "https://i.pinimg.com/736x/5d/39/89/5d3989a359641449574f0d744540fb36.jpg" ,
+    video:""
+    },
+  "Snowboarding": { 
+    history: "Snowboarding began in the 1960s in the USA, inspired by surfing, skateboarding, and skiing. The first modern snowboard, called a “Snurfer,” was invented by Sherman Poppen in 1965. The sport gained popularity through the 1980s and 1990s, and it became an official Winter Olympic sport in 1998 (Nagano, Japan). Today, it includes recreational riding, freestyle tricks, and competitive racing.", 
+    rules: "Snowboarding involves riding a flat board down a snowy slope, with both feet strapped in, facing sideways.Main Types of Snowboarding:Freestyle – Tricks, jumps, and stunts in parks (e.g. halfpipe, slopestyle).Freeride – Natural mountain terrain (off-piste/backcountry).Alpine (Carving) – Fast, precise turns on groomed slopes.Boardercross – Race with multiple riders on an obstacle course.Big Air – Performing aerial tricks off a large jump.General Rules:Always ride within control.Obey signs and yield to those ahead.In competition, scoring is based on speed, style, difficulty, and execution (for tricks), or time (for racing events).", 
+    injuries: "Snowboarding, while exciting, carries injury risk due to high speeds and tricks.Wrist fractures – common in beginners from falling backward.Shoulder dislocations – from awkward landings or collisions.Head injuries – concussions from high-impact falls.Knee injuries – less common than in skiing but possible from rotations.Ankle sprains or fractures – especially in freestyle jumps.", 
+    image: "https://i.pinimg.com/736x/40/1f/ad/401fad491673f66f571e999f70aa84ea.jpg" ,
+    video:""
+    },
+  "Mountaineering": { 
+    history: "Mountaineering, or alpine climbing, is the sport of climbing mountains using various techniques like hiking, rock climbing, and ice climbing. It began in the 18th century, mainly in Europe, when people started climbing mountains for exploration and science.The first recorded ascent was Mont Blanc (France) in 1786.The famous Mt. Everest was first summited in 1953 by Edmund Hillary and Tenzing Norgay.Today, mountaineering blends sport, adventure, and survival, and includes both amateur and professional climbers.", 
+    rules: "Plan ahead: Check weather, maps, and route.Use proper gear: Ropes, crampons, helmets, harnesses, layered clothing, and navigation tools.Follow safety procedures: Always climb with a team or inform someone of your plans.Acclimatize: Climb slowly to adjust to high altitudes and avoid Altitude Sickness.Respect nature: Follow Leave No Trace principles to protect the environment.", 
+    injuries: "Mountaineering can be physically and mentally demanding, especially at high altitudes or in extreme weather.Altitude sickness – Headache, nausea, fatigue from climbing too high too fast.Frostbite & hypothermia – From exposure to extreme cold and wind.Falls – From cliffs, ice, or unstable terrain.Sprains, fractures – Due to slips, twisted ankles, or rockfalls.Snow blindness – Eye damage from sun reflecting off snow.Dehydration & exhaustion – From overexertion or lack of supplies.", 
+    image: "https://i.pinimg.com/1200x/8e/36/8e/8e368edfaaa7b5524f0070c543871449.jpg",
+    video: ""
+    },
+  "Rock climbing": { 
+    history: "Rock climbing began in the late 19th century in Europe as part of mountaineering, but it soon became a sport of its own. It grew rapidly in the mid-20th century, with climbing becoming both a recreational activity and competitive sport. Indoor climbing gyms made the sport more accessible, and Sport Climbing debuted in the Olympics in 2021 (Tokyo).", 
+    rules: "Rock climbing involves ascending natural or artificial rock faces using hands, feet, and safety equipment.Main Types of Rock Climbing:BoulderingShort climbs (usually under 20 ft) without ropes.Performed over padded mats for safety.Top-Rope ClimbingRope anchored above the climber, with a belayer managing slack.Lead ClimbingClimber attaches rope to protection points as they go.Used in competition and outdoor routes.Trad Climbing (Traditional)Climbers place their own protection (nuts, cams) into rock cracks.Requires advanced skill and gear knowledge.Sport ClimbingSimilar to lead climbing but uses pre-bolted anchors.Focuses on physical performance and endurance.Competition Climbing Events:Speed – Fastest to reach the top.Lead – Highest point reached on a long, difficult route.Bouldering – Solve multiple short climbing problems in limited time.", 
+    injuries: "Rock climbing is physically intense and can lead to both acute and overuse injuries.Finger tendon strain or rupture – From gripping holds too hard.Elbow and shoulder tendinitis – Due to repetitive pulling.Ankle injuries – From falls or bad landings in bouldering.Skin abrasions & cuts – From contact with rough surfaces.Knee or hip twists – From awkward body movements.", 
+    image: "https://i.pinimg.com/736x/81/34/85/81348570b1f9382d9d288c7f703efaea.jpg" ,
+    video:""
+    },
+  "Skating": { 
+    history: "Skating dates back to over 1,000 years ago in northern Europe, where people strapped animal bones to their feet to glide over frozen lakes. Modern ice skating began in the 18th century in the UK and the Netherlands. Roller skating appeared in the 1700s, and inline skating (like rollerblades) became popular in the 1980s. Skating is now both a recreational activity and a competitive sport, including events like figure skating, speed skating, ice hockey, and skateboarding (which became an Olympic sport in 2021).", 
+    rules: "Skating comes in several forms:Figure Skating (Ice)Perform jumps, spins, and choreographed routines.Judged on technique and artistic presentation.Common in the Winter Olympics.Speed Skating (Ice or Roller)Race over set distances on a track.Fastest to the finish wins.Inline/Roller SkatingIncludes freestyle, slalom, dancing, and racing.Can be recreational or competitive.SkateboardingTricks and stunts using ramps, rails, and street obstacles.Judged on difficulty, style, and execution.Ice Hockey & Roller HockeyTeam sports where players skate and aim to score goals using sticks and pucks/balls.", 
+    injuries: "Skating involves balance and speed, so injuries can occur, especially from falls or collisions.Wrist fractures – from falling and landing on hands.Ankle sprains – due to twisting on uneven surfaces.Knee and elbow bruises – common in beginner skaters.Head injuries – from falls without helmets.Back and hip strains – from tricks, spins, or poor posture.", 
+    image: "https://i.pinimg.com/1200x/08/92/a8/0892a81dbda992f9c136bf2b4f713267.jpg" ,
+    video:""
+    },
+  "Carrom": { 
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "https://i.pinimg.com/736x/7c/05/09/7c05093f4f3d0d91de7c1cf9f7ed6878.jpg" ,
+    video:""
+    },
+  "Judo": {
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "https://i.pinimg.com/736x/fc/9f/85/fc9f852d06e5aa78cac1ff02a00e7318.jpg" ,
+    video:""
+    },
+  "Weight lifting": { 
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "https://i.pinimg.com/1200x/68/41/97/684197f061bde5a3f49619d188e7245f.jpg" ,
+    video:""
+    },
+  "Bowling": { 
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "https://i.pinimg.com/1200x/3b/cb/62/3bcb6248b410a565d04b076276ff95ff.jpg" ,
+    video:""
+    },
+  "Surfing": { 
+    history: "", 
+    rules: "", 
+    injuries: "", 
+    image: "https://i.pinimg.com/736x/a1/72/cd/a172cdcf1760e4c562f93795ff5ca81e.jpg",
+    video: ""
+    },
+  "Handball": { 
+    history: "Handball originated in Europe in the late 19th century, with formal rules established in Germany and Denmark. It became a popular school and club sport and was first played outdoors with 11 players per side. Modern indoor handball (7-a-side) gained popularity in the 20th century and was introduced to the Olympics in 1972 (men) and 1976 (women). Today, it’s widely played across Europe, Asia, and parts of Africa and South America.", 
+    rules: "Teams: 7 players (6 outfield + 1 goalkeeper).Court: 40m x 20m with a goal at each end.Objective: Score by throwing the ball into the opposing goal.Match Duration: 2 halves of 30 minutes, with a 10-minute halftime.Players can:Take 3 steps with the ballHold the ball for 3 secondsDribble like in basketball, then pass or shootFouls include pushing, holding, or hitting. Serious fouls lead to:2-minute suspensionsYellow/red cardsThe goal area (6-meter zone) is for goalkeepers only. Field players must shoot before entering.", 
+    injuries: "Handball is a fast-paced, contact-heavy sport with common injuries from jumping, landing, and physical clashes.Shoulder injuries – from repeated throwing.Finger sprains/fractures – due to ball impact or blocks.Knee injuries – like ACL tears from jumping and cutting.Ankle sprains – from quick direction changes.Bruises or collisions – from defensive contact.", 
+    image: "https://i.pinimg.com/736x/67/7e/a1/677ea1d63649911046a44f977574594b.jpg" ,
+    video:""
+    },
+  "Wrestling": { 
+    history: "Martial arts are combat systems developed for self-defense, military training, physical health, and spiritual growth. Their origins span across various cultures:China: Kung Fu (over 4,000 years old)Japan: Judo, Karate, AikidoKorea: Taekwondo, HapkidoIndia: Kalaripayattu (one of the oldest martial arts)Brazil: Capoeira, Brazilian Jiu-Jitsu Thailand: Muay Thai Over time, martial arts evolved into competitive sports, cultural traditions, and modern self-defense systems. Today, they are practiced worldwide for fitness, discipline, and sport.", 
+    rules: "Martial arts are divided into striking, grappling, and hybrid forms. Each has its own techniques and rule sets.Karate (Japan) – Focus on punches, kicks, and blocks; competitions use point-based sparring.Taekwondo (Korea) – Emphasis on fast, high kicks; Olympic sport with electronic scoring.Judo (Japan) – Throws and ground control; win by ippon (perfect throw or submission).Kung Fu (China) – Fluid and diverse styles; often includes forms (kata) and self-defense.Brazilian Jiu-Jitsu (BJJ) – Ground fighting and submissions; win by points or tap-out.Muay Thai (Thailand) – “Art of 8 limbs” (fists, elbows, knees, shins); full-contact striking.Mixed Martial Arts (MMA) – Combines striking and grappling; fights held in a cage with timed rounds.", 
+    injuries: "Because of its physical nature, martial arts can involve injury risks.Bruises & cuts – From sparring and contact.Sprained ankles or wrists – Due to fast footwork and falls.Dislocations or fractures – From locks, throws, or impacts.Concussions – Possible in full-contact sports like MMA or Muay Thai.Joint strain – Especially in grappling arts like BJJ and Judo.", 
+    image: "https://i.pinimg.com/736x/54/fb/40/54fb407dad9116f3187a2d2c7753332b.jpg" ,
+    video:""
+    },
+  "Tabletennis": { 
+    history: "Table Tennis originated in England in the 1880s as an indoor version of lawn tennis. It was played on dining tables using books as nets and golf balls as balls. The name Ping Pong came from the sound of the ball. The sport grew in popularity globally and became an Olympic sport in 1988. Today, it is especially popular in countries like China, Japan, and Germany.", 
+    rules: "Played in singles (1 vs 1) or doubles (2 vs 2).The game is played on a table divided by a net, using small paddles and a lightweight plastic ball.Objective: Score points by hitting the ball over the net so the opponent can't return it legally.A match is usually played in a best of 5 or 7 games.To win a game, a player must score 11 points, leading by at least 2.The ball must bounce once on each side during a rally.Serve alternates every 2 points.", 
+    injuries: "Wrist strain: from quick back-and-forth motions.Shoulder pain: due to repetitive overhead or smash shots.Lower back strain: from bending posture and fast movements.Knee and ankle stress: from short sprints and quick lateral moves.Eye strain: rare but possible due to fast ball tracking.", 
+    image: "https://i.pinimg.com/736x/b5/f6/05/b5f6058959ad474def2bedc2e0654e4d.jpg",
+    video: ""
+    },
+  "Badminton": { 
+    history: "Badminton evolved from a traditional Indian game called Poona. British officers brought it back to England in the mid-1800s, where it was first played at the Duke of Beaufort’s estate in Badminton House, giving the sport its name. The Badminton World Federation (BWF) was founded in 1934. It became an Olympic sport in 1992, with singles, doubles, and mixed doubles events.", 
+    rules: "Played in singles (1 vs 1) or doubles (2 vs 2) on a rectangular court divided by a net.Players use rackets to hit a shuttlecock over the net.Objective: Score points by landing the shuttlecock in the opponent’s court or forcing an error.A match is played as the best of 3 games to 21 points.You must win a game by at least 2 points (with a cap at 30).The shuttle must not touch the ground or be hit twice in a row.A serve must be made below the waist and diagonally across the net.", 
+    injuries: "Ankle sprains from sudden changes in direction.Shoulder pain from repeated smashes and overhead strokes.Wrist strain due to fast and flicking movements.Knee injuries (like ACL strain) from jumping and lunging.Lower back pain from twisting and bending motions.", 
+    image: "https://i.pinimg.com/736x/b2/d7/51/b2d751501bc7e5f25a5f7d99516df84c.jpg" ,
+    video:"https://youtu.be/tAS7rOKtpgQ?si=xE6LfIwEjts1bTBh"
+    }
+};
+  function manualSearch() {
+  const input = document.getElementById("searchInput").value.trim().toLowerCase();
+  const sport = input.charAt(0).toUpperCase() + input.slice(1); // Capitalize first letter
+
+  const info = sportsData[sport];
+  const sportInfoDiv = document.getElementById("sportInfo");
+
+  // Show sport details
+  if (info) {
+    sportInfoDiv.innerHTML = `
+      <h2>${sport}</h2>
+      <img src="${info.image}" alt="${sport}" style="max-width: 100%; border-radius: 10px;"><br>
+      <h3>History</h3><p>${info.history}</p>
+      <h3>Rules</h3><p>${info.rules}</p>
+      <h3>Common Injuries</h3><p>${info.injuries}</p>
+    `;
+  } else {
+    sportInfoDiv.innerHTML = `<h2>${sport}</h2><p>No data found for ${sport}.</p>`;
+  }
+
+  // Now fetch YouTube video
+  fetchYouTubeVideo(sport);
+}
+
+
+    const quizData = [
+      { question: "Which sport uses a shuttlecock?", options: ["Tennis", "Badminton", "Table Tennis"], answer: "Badminton" },
+      { question: "Which sport originated in China?", options: ["Judo", "Taekwondo", "Kung Fu"], answer: "Kung Fu" },
+      { question: "In which sport can you get a 'hat-trick'?", options: ["Football", "Cricket", "Hockey"], answer: "All of them" },
+      { question: "Which sport is known for 'slam dunks'?", options: ["Basketball", "Volleyball", "Handball"], answer: "Basketball" },
+      { question: "What sport uses a bow and arrow?", options: ["Shooting", "Archery", "Fencing"], answer: "Archery" }
+    ];
+
+    const funFacts = [
+      "The Olympic Games were originally a religious festival in ancient Greece.",
+      "Basketball was invented by a Canadian named James Naismith.",
+      "Golf is the only sport to have been played on the moon.",
+      "Tug of war was once an Olympic sport.",
+      "Cricket matches can last up to 5 days!"
+    ];
+
+    function showRandomQuiz() {
+      const quiz = quizData[Math.floor(Math.random() * quizData.length)];
+      const fact = funFacts[Math.floor(Math.random() * funFacts.length)];
+      let html = `<div class='quiz-box'><h3>Random Quiz: ${quiz.question}</h3>`;
+      quiz.options.forEach(opt => {
+        html += `<button class='option-btn' onclick="checkAnswer(this, '${quiz.answer}')">${opt}</button>`;
+      });
+      html += `<button id='nextBtn' onclick='showRandomQuiz()'>Next</button><h3>Fun Fact: ${fact}</h3></div>`;
+      document.getElementById("quizFact").innerHTML = html;
+    }
+
+    function checkAnswer(btn, correctAnswer) {
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === correctAnswer || correctAnswer === "All of them") {
+          b.classList.add('correct');
+        } else if (b === btn) {
+          b.classList.add('incorrect');
+        }
+      });
+    }
+
+    function resetPage() {
+      location.reload();
+    }
+
+    window.onload = showRandomQuiz;
+  </script>
+  <script>
+  function fetchYouTubeVideo(sport) {
+  const apiKey = "AIzaSyD7KYniQQAFz2s-AK-OxZYLxiBI9TYzhk8";
+  const query = `${sport} sport`;
+  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)}&type=video&key=${apiKey}&maxResults=1`;
+
+  fetch(url)
+    .then(response => response.json())
+    .then(data => {
+      const videoId = data.items[0].id.videoId;
+      const iframe = `
+        <h3>Watch on YouTube</h3>
+        <iframe width="100%" height="315" src="https://www.youtube.com/embed/${videoId}" 
+          frameborder="0" allowfullscreen></iframe>
+      `;
+      document.getElementById("sportInfo").innerHTML += iframe; // Append video
+    })
+    .catch(error => {
+      console.error("YouTube fetch error:", error);
+      document.getElementById("sportInfo").innerHTML += "<p>Could not load YouTube video.</p>";
+    });
+}
+
+</script>
+</body>
+</html>
